@@ -1,0 +1,62 @@
+backend:
+  name: github
+  repo: Relikvie/Relikvie-web
+  branch: main
+  base_url: https://api.netlify.com
+  auth_endpoint: auth
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+publish_mode: simple
+
+collections:
+  - name: "site"
+    label: "Obsah webu"
+    files:
+      - name: "main"
+        label: "Texty, koncerty a kontakty"
+        file: "content/site.json"
+        format: "json"
+        fields:
+          - label: "Slogan pod logem"
+            name: "tagline"
+            widget: "string"
+          - label: "Hlavní text na úvodní stránce"
+            name: "hero_description"
+            widget: "text"
+          - label: "Úvodní odstavec O kapele"
+            name: "about_intro"
+            widget: "text"
+          - label: "Stav e-shopu"
+            name: "shop_badge"
+            widget: "string"
+          - label: "Nadpis oznámení e-shopu"
+            name: "shop_heading"
+            widget: "string"
+          - label: "Text oznámení e-shopu"
+            name: "shop_message"
+            widget: "text"
+          - label: "Podtitulek koncertů"
+            name: "concerts_subtitle"
+            widget: "string"
+          - label: "Koncerty"
+            name: "concerts"
+            widget: "list"
+            summary: "{{fields.date}} — {{fields.city}}"
+            fields:
+              - label: "Datum"
+                name: "date"
+                widget: "string"
+              - label: "Město"
+                name: "city"
+                widget: "string"
+              - label: "Místo konání"
+                name: "venue"
+                widget: "string"
+          - label: "Telefon"
+            name: "phone"
+            widget: "string"
+          - label: "E-mail"
+            name: "email"
+            widget: "string"
