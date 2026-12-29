@@ -378,7 +378,23 @@ footer .soc svg{width:20px; height:20px;}
       if (node && typeof value === 'string') node.textContent = value;
     };
     setText('.hero .sub', data.tagline);
-    setText('.hero .lede', data.hero_description);
+    const lede = document.querySelector('.hero .lede');
+    if (lede && typeof data.hero_description === 'string') {
+      const albumName = 'Schizoid';
+      const position = data.hero_description.indexOf(albumName);
+      if (position >= 0) {
+        const strong = document.createElement('strong');
+        strong.style.color = 'var(--ash)';
+        strong.textContent = albumName;
+        lede.replaceChildren(
+          document.createTextNode(data.hero_description.slice(0, position)),
+          strong,
+          document.createTextNode(data.hero_description.slice(position + albumName.length))
+        );
+      } else {
+        lede.textContent = data.hero_description;
+      }
+    }
     setText('#about .wrap > p', data.about_intro);
     setText('#shop .section-head .n', data.shop_badge);
     setText('#shop .shop-coming-soon .display', data.shop_heading);
@@ -402,7 +418,7 @@ footer .soc svg{width:20px; height:20px;}
     const phone = document.querySelector('#contact .contact-item:nth-child(1) a');
     if (phone && typeof data.phone === 'string') {
       phone.textContent = data.phone;
-      phone.href = 'tel:' + data.phone.replace(/[^+\\d]/g, '');
+      phone.href = 'tel:' + data.phone.replace(/[^0-9+]/g, '');
     }
     const email = document.querySelector('#contact .contact-item:nth-child(2) a');
     if (email && typeof data.email === 'string') {
