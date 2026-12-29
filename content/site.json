@@ -1,26 +1,16 @@
 {
-  "tagline": "co zůstane, když shoří tělo",
+  "tagline": "Nový singl brzy!",
   "hero_description": "Metalová kapela z popela a ostatků předchozích pokusů. Nové album Schizoid je venku právě teď!",
   "about_intro": "Kapela Relikvie vznikla v roce 2019 z pozůstatků původní kapely s názvem Death Row Inmates. Důvodem rozpadu původní kapely, a hlavně změny názvu byl tehdy odchod kytaristy (Jakuba Šlampy), který byl z původních stavebních pilířů naší hudební kariéry.",
   "shop_badge": "v přípravě",
   "shop_heading": "E-shop právě připravujeme.",
   "shop_message": "Nabídka merche kapely Relikvie bude brzy k dispozici.",
-  "concerts_subtitle": "podzim 2026",
+  "concerts_subtitle": "2027",
   "concerts": [
     {
-      "date": "04.10.2026",
-      "city": "Prostějov",
-      "venue": "Skutečná liga"
-    },
-    {
-      "date": "07.11.2026",
-      "city": "Zábřeh na Moravě",
-      "venue": "Rafanda"
-    },
-    {
-      "date": "21.11.2026",
-      "city": "Šumperk",
-      "venue": "H-Club"
+      "date": "03.04.2027",
+      "city": "SnaefellFest 2027",
+      "venue": "Nový Malín "
     }
   ],
   "phone": "+420 773 759 310",
