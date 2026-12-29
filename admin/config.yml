@@ -1,9 +1,7 @@
 backend:
-  name: github
-  repo: Relikvie/Relikvie-web
+  name: turbo-github
+  turbo_site_id: PASTE_SITE_ID_HERE
   branch: main
-  base_url: https://api.netlify.com
-  auth_endpoint: auth
 
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
