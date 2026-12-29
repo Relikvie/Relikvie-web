@@ -365,5 +365,55 @@ footer .soc svg{width:20px; height:20px;}
 })();
 </script>
 
+
+<script>
+/* Obsah upravitelný přes administraci Relikvie */
+(async function () {
+  try {
+    const response = await fetch('/content/site.json', { cache: 'no-store' });
+    if (!response.ok) return;
+    const data = await response.json();
+    const setText = (selector, value) => {
+      const node = document.querySelector(selector);
+      if (node && typeof value === 'string') node.textContent = value;
+    };
+    setText('.hero .sub', data.tagline);
+    setText('.hero .lede', data.hero_description);
+    setText('#about .wrap > p', data.about_intro);
+    setText('#shop .section-head .n', data.shop_badge);
+    setText('#shop .shop-coming-soon .display', data.shop_heading);
+    setText('#shop .shop-coming-soon p:last-child', data.shop_message);
+    setText('#tour .section-head .n', data.concerts_subtitle);
+
+    const list = document.querySelector('#tour .tour-list');
+    if (list && Array.isArray(data.concerts)) {
+      list.replaceChildren();
+      data.concerts.forEach((concert) => {
+        const li = document.createElement('li');
+        [['tour-date', concert.date], ['tour-city', concert.city], ['tour-venue', concert.venue]].forEach(([cls, value]) => {
+          const span = document.createElement('span');
+          span.className = cls;
+          span.textContent = typeof value === 'string' ? value : '';
+          li.appendChild(span);
+        });
+        list.appendChild(li);
+      });
+    }
+    const phone = document.querySelector('#contact .contact-item:nth-child(1) a');
+    if (phone && typeof data.phone === 'string') {
+      phone.textContent = data.phone;
+      phone.href = 'tel:' + data.phone.replace(/[^+\\d]/g, '');
+    }
+    const email = document.querySelector('#contact .contact-item:nth-child(2) a');
+    if (email && typeof data.email === 'string') {
+      email.textContent = data.email;
+      email.href = 'mailto:' + data.email;
+    }
+  } catch (error) {
+    console.info('Obsah webu se nepodařilo načíst; zobrazuje se výchozí verze.', error);
+  }
+})();
+</script>
+
 </body>
 </html>
