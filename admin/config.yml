@@ -53,3 +53,8 @@ collections:
           - label: "E-mail"
             name: "email"
             widget: "string"
+
+locale: "cs"
+site_url: "https://relikvie-web.onrender.com"
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
