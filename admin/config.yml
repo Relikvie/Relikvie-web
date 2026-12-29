@@ -55,6 +55,6 @@ collections:
             widget: "string"
 
 locale: "cs"
-site_url: "https://relikvie-web.onrender.com"
+site_url: "https://relikvieband.cz"
 media_folder: "assets/uploads"
 public_folder: "/assets/uploads"
