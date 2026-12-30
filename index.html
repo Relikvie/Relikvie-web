@@ -165,7 +165,15 @@ footer .soc svg{width:20px; height:20px;}
   .section-head{flex-wrap:wrap; gap:6px 12px;}
   .section-head h2{font-size:2.2rem;}
   .hero{padding:70px 16px 54px;}
-  .hero-bg video{object-position:center center;}
+  /* Na telefonech vypneme pohyblivé pozadí: některé mobilní prohlížeče
+     video automaticky přehrávají nebo ořezávají nepředvídatelně. */
+  .hero-bg{background:radial-gradient(ellipse at 50% 38%, rgba(80,12,12,.22) 0%, rgba(17,13,12,.78) 42%, #070505 78%);}
+  .hero-bg video{display:none;}
+  .hero-bg::after{
+    background:
+      linear-gradient(180deg, rgba(7,5,5,.24), rgba(7,5,5,.52) 58%, rgba(7,5,5,.82)),
+      linear-gradient(90deg, rgba(7,5,5,.18), transparent 50%, rgba(7,5,5,.18));
+  }
 }
 </style>
 </head>
